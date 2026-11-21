@@ -45,7 +45,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/e2e-crypto.js', 'resources/js/offline.js', 'resources/js/push-notifications.js'])
 </head>
 <body class="h-full bg-gray-50 antialiased">
-    <x-offer-banner />
+    <x-offer-banner :compact="true" />
     @php
         // An open conversation is meant to look like WhatsApp/Instagram
         // on a phone - the *entire* screen is the conversation itself
@@ -2844,7 +2844,6 @@
         });
     })();
     </script>
-{{-- ZARS help chat: answers only from our own guides and prices (served by Insights) --}}
-<script src="{{ rtrim((string) config('services.insights.url'), '/') }}/zx/helpbot.js" data-product="meet" data-side="left" data-bottom="90" defer></script>
+{{-- no ZARSMAX help chat inside the app: it is only on the public pages (owner 2026-11-20) --}}
 </body>
 </html>

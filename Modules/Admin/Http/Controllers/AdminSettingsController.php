@@ -56,6 +56,23 @@ class AdminSettingsController extends Controller
         return response()->json(['success' => true, 'message' => 'Operation completed successfully.', 'data' => BrandingSetting::current(), 'errors' => null]);
     }
 
+    /** White-label (owner 2026-11-21): the server's own logo, shown on the public pages and the sign-in page. */
+    public function uploadLogo(Request $request): JsonResponse
+    {
+        $this->authorize('manage_settings');
+        $request->validate(['logo' => ['required', 'image', 'mimes:png,jpg,jpeg,webp', 'max:1024']]);
+        $branding = BrandingSetting::current();
+        $old = $branding->logo_path;
+        $path = $request->file('logo')->storeAs('branding', 'logo-' . time() . '.' . $request->file('logo')->extension(), 'public');
+        $branding->update(['logo_path' => $path]);
+        if ($old && $old !== $path) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($old);
+        }
+        $this->audit->log($request->user(), 'admin', 'branding_logo_updated', BrandingSetting::class, $branding->id, ['logo_path' => $old], ['logo_path' => $path]);
+
+        return response()->json(['success' => true, 'message' => 'Logo saved.', 'data' => ['logo_url' => \Illuminate\Support\Facades\Storage::disk('public')->url($path)], 'errors' => null]);
+    }
+
     public function updateBranding(Request $request): JsonResponse
     {
         $this->authorize('manage_settings');

@@ -25,5 +25,6 @@ class MailboxServiceProvider extends ModuleServiceProvider
         // keep the catch-all of the mail domain pointed at Meet (set up by code, no hand work in cPanel)
         $schedule->command('mail:cpanel-setup')->dailyAt('03:10')->withoutOverlapping();
         $schedule->command('mailbox:due')->everyMinute()->withoutOverlapping(5); // send later / undo send / snooze
+        $schedule->call(fn () => \Modules\Mailbox\Services\Mailbox::clean())->dailyAt('03:50')->name('mail-spam-trash-clean')->withoutOverlapping(); // Spam / Trash after 30 days
     }
 }

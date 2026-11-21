@@ -127,6 +127,75 @@ class Mailbox
     }
 
     /** Remove a message and its files for good. */
+    /**
+     * Daily: mail that lies in Spam or Trash longer than the person's setting (30 days unless changed, like Gmail) is deleted for
+     * good with its files. The time it went there = its last change. Returns the number deleted.
+     */
+    public static function clean(): int
+    {
+        $n = 0;
+        foreach (MailMessage::whereIn('folder', ['spam', 'trash'])->where('updated_at', '<', now()->subDays(7))->distinct()->pluck('user_id') as $uid) {
+            $s = MailSetting::find($uid);
+            foreach (['spam' => (int) ($s->spam_days ?? 30), 'trash' => (int) ($s->trash_days ?? 30)] as $folder => $days) {
+                if ($days <= 0) {
+                    continue;
+                }
+                MailMessage::where('user_id', $uid)->where('folder', $folder)->where('updated_at', '<', now()->subDays($days))->with('attachments')
+                    ->chunkById(200, function ($rows) use (&$n) {
+                        foreach ($rows as $m) {
+                            self::purge($m);
+                            $n++;
+                        }
+                    });
+            }
+        }
+
+        return $n;
+    }
+
+    /**
+     * Mail from another program: one .eml message or a whole .mbox file (Gmail Takeout, Thunderbird, Apple Mail) into a folder.
+     * Duplicates (same Message-ID in that folder) are skipped.
+     *
+     * @return array{imported: int, skipped: int}
+     */
+    public static function import(MailAccount $account, string $path, string $folder): array
+    {
+        $done = ['imported' => 0, 'skipped' => 0];
+        $one = function (string $raw) use ($account, $folder, &$done) {
+            $raw = ltrim($raw, "\r\n");
+            if (trim($raw) === '') {
+                return;
+            }
+            $why = null;
+            self::ingest($account, $raw, $folder, [], $why) ? $done['imported']++ : $done['skipped']++;
+        };
+        $fh = fopen($path, 'rb');
+        $first = (string) fgets($fh);
+        if (!str_starts_with($first, 'From ')) {
+            $one($first . stream_get_contents($fh));
+            fclose($fh);
+
+            return $done;
+        }
+        $buf = '';
+        $blank = true;
+        while (($line = fgets($fh)) !== false) {
+            if ($blank && str_starts_with($line, 'From ')) {
+                $one($buf);
+                $buf = '';
+                $blank = false;
+                continue;
+            }
+            $buf .= preg_match('/^>+From /', $line) ? substr($line, 1) : $line; // mboxrd: ">From " in a text was escaped
+            $blank = trim($line) === '';
+        }
+        $one($buf);
+        fclose($fh);
+
+        return $done;
+    }
+
     public static function purge(MailMessage $msg): void
     {
         foreach ($msg->attachments as $a) {

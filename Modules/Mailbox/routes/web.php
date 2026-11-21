@@ -38,6 +38,8 @@ Route::middleware('auth')->prefix('mail')->name('mail.')->group(function () {
     Route::post('settings/accounts/{id}/default', [S::class, 'defaultAccount'])->name('settings.accounts.default')->whereNumber('id');
     Route::delete('settings/accounts/{id}', [S::class, 'removeAccount'])->name('settings.accounts.remove')->whereNumber('id');
     Route::post('settings/filters', [S::class, 'addFilter'])->name('settings.filters.add');
+    Route::post('settings/block', [S::class, 'block'])->name('settings.block')->middleware('throttle:30,1');
+    Route::post('settings/import', [S::class, 'importMail'])->name('settings.import')->middleware('throttle:6,1');
     Route::delete('settings/filters/{id}', [S::class, 'removeFilter'])->name('settings.filters.remove')->whereNumber('id');
     Route::post('settings/delegates', [S::class, 'addDelegate'])->name('settings.delegates.add')->middleware('throttle:10,1');
     Route::delete('settings/delegates/{id}', [S::class, 'removeDelegate'])->name('settings.delegates.remove')->whereNumber('id');

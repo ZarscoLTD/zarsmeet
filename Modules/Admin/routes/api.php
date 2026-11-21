@@ -40,6 +40,7 @@ Route::middleware(['auth:sanctum', 'admin', 'throttle:300,1,admin'])->prefix('v1
     Route::patch('settings/general', [AdminSettingsController::class, 'updateGeneral']);
     Route::get('settings/branding', [AdminSettingsController::class, 'branding']);
     Route::patch('settings/branding', [AdminSettingsController::class, 'updateBranding']);
+    Route::post('settings/branding/logo', [AdminSettingsController::class, 'uploadLogo']);
     Route::get('settings/smtp', [AdminSettingsController::class, 'smtp']);
     Route::patch('settings/smtp', [AdminSettingsController::class, 'updateSmtp']);
     Route::post('settings/smtp/test', [AdminSettingsController::class, 'testSmtp']);

@@ -32,6 +32,21 @@ class OfferBannerTest extends TestCase
         Cache::forget('insights-offer-meet');
     }
 
+    /** Owner 2026-11-20: inside the app only a small greeting with a link to the offer - no promo banner, no ZARSMAX chat. */
+    public function test_inside_the_app_only_a_greeting_and_no_help_chat(): void
+    {
+        Cache::forget('insights-offer-meet');
+        Http::fake(['*/api/public/offer*' => Http::response(['offer' => ['title' => 'Diwali 2026: every app free', 'theme' => 'diwali', 'festival' => 'Diwali', 'colors' => ['#f59e0b', '#b91c1c'],
+            'emoji' => '🪔', 'cta_url' => 'https://insights.zarsx.in/pricing', 'offline_text' => 'Offline edition: Rs 4,999']])]);
+        $html = Blade::render('<x-offer-banner :compact="true" />');
+        $this->assertStringContainsString('Happy Diwali! Best wishes from ZARSX.', $html);
+        $this->assertStringContainsString('Check the offer', $html);
+        $this->assertStringNotContainsString('every app free', $html);
+        $this->assertStringNotContainsString('Offline edition', $html);
+        $this->assertStringNotContainsString('helpbot.js', file_get_contents(resource_path('views/components/layouts/app.blade.php')));
+        Cache::forget('insights-offer-meet');
+    }
+
     public function test_insights_down_shows_nothing(): void
     {
         Cache::forget('insights-offer-meet');

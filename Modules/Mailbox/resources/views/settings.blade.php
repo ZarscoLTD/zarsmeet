@@ -166,6 +166,15 @@
                 <label class="block text-sm">{{ __('Undo send') }}
                     <select name="undo_seconds" class="mt-1 !w-auto">@foreach ([0 => __('Off (send at once)'), 10 => __('10 seconds'), 20 => __('20 seconds'), 30 => __('30 seconds')] as $k => $l)<option value="{{ $k }}" @selected((int) old('undo_seconds', $settings->undo_seconds ?? 0) === $k)>{{ $l }}</option>@endforeach</select>
                     <span class="block text-xs text-gray-500">{{ __('Mail waits this long (up to a minute more) with an Undo button before it leaves.') }}</span></label>
+                <div class="grid gap-3 sm:grid-cols-3">
+                    @php($days = [0 => __('Never'), 7 => __('7 days'), 14 => __('14 days'), 30 => __('30 days'), 60 => __('60 days')])
+                    <label class="text-sm">{{ __('Delete mail in Spam for good after') }}
+                        <select name="spam_days" class="mt-1">@foreach ($days as $k => $l)<option value="{{ $k }}" @selected((int) old('spam_days', $settings->spam_days ?? 30) === $k)>{{ $l }}</option>@endforeach</select></label>
+                    <label class="text-sm">{{ __('Delete mail in Trash for good after') }}
+                        <select name="trash_days" class="mt-1">@foreach ($days as $k => $l)<option value="{{ $k }}" @selected((int) old('trash_days', $settings->trash_days ?? 30) === $k)>{{ $l }}</option>@endforeach</select></label>
+                    <label class="text-sm">{{ __('Display density') }}
+                        <select name="density" class="mt-1">@foreach (['default' => __('Default'), 'comfortable' => __('Comfortable'), 'compact' => __('Compact')] as $k => $l)<option value="{{ $k }}" @selected(old('density', $settings->density ?? 'default') === $k)>{{ $l }}</option>@endforeach</select></label>
+                </div>
                 <button class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white">{{ __('Save') }}</button>
             </form>
 
@@ -186,6 +195,40 @@
                         <input name="value" placeholder="{{ __('label or folder') }}">
                         <button class="rounded-xl border border-gray-200 px-4 py-2 text-sm sm:col-span-2">{{ __('Add filter') }}</button>
                     </form>
+                </div>
+                <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm" id="blocked">
+                    <h2 class="text-lg font-semibold text-gray-900">{{ __('Blocked senders') }}</h2>
+                    <p class="text-xs text-gray-500">{{ __('Mail from these addresses goes straight to Spam.') }}</p>
+                    @php($blocked = $filters->filter(fn ($f) => $f->field === 'from' && $f->action === 'folder' && $f->value === 'spam'))
+                    @forelse ($blocked as $f)
+                        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-gray-50 pt-2 text-sm"><span class="min-w-0 break-words">{{ $f->contains }}</span>
+                            <form method="POST" action="{{ route('mail.settings.filters.remove', $f->id) }}">@csrf @method('DELETE')<button class="text-xs text-brand-700">{{ __('Unblock') }}</button></form></div>
+                    @empty
+                        <p class="mt-2 text-sm text-gray-500">{{ __('Nobody is blocked.') }}</p>
+                    @endforelse
+                    <form method="POST" action="{{ route('mail.settings.block') }}" class="mt-3 flex flex-wrap gap-2">
+                        @csrf
+                        <input type="email" name="email" required class="min-w-0 flex-1" placeholder="offers@example.com">
+                        <button class="rounded-xl border border-gray-200 px-4 py-2 text-sm">{{ __('Block') }}</button>
+                    </form>
+                </div>
+                <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm" id="import">
+                    <h2 class="text-lg font-semibold text-gray-900">{{ __('Import mail') }}</h2>
+                    <p class="text-xs text-gray-500">{{ __('Old mail from another program: Gmail (takeout.google.com > Mail gives an .mbox file), Thunderbird or Apple Mail (.mbox), or one mail (.eml). Mails already here are skipped.') }}</p>
+                    @if ($accounts->isEmpty())
+                        <p class="mt-2 text-sm text-gray-500">{{ __('Add a mailbox first.') }}</p>
+                    @else
+                        <form method="POST" action="{{ route('mail.settings.import') }}" enctype="multipart/form-data" class="mt-3 grid gap-2">
+                            @csrf
+                            <input type="file" name="file" accept=".mbox,.mbx,.eml,message/rfc822" required class="min-w-0">
+                            @error('file')<span class="text-xs text-red-600">{{ $message }}</span>@enderror
+                            <div class="grid gap-2 sm:grid-cols-2">
+                                <select name="account">@foreach ($accounts as $a)<option value="{{ $a->id }}">{{ $a->email }}</option>@endforeach</select>
+                                <select name="folder"><option value="archive">{{ __('Archive (keeps the Inbox clean)') }}</option><option value="inbox">{{ __('Inbox') }}</option></select>
+                            </div>
+                            <button class="justify-self-start rounded-xl border border-gray-200 px-4 py-2 text-sm">{{ __('Import') }}</button>
+                        </form>
+                    @endif
                 </div>
                 <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
                     <h2 class="text-lg font-semibold text-gray-900">{{ __('Share my mailbox') }}</h2>

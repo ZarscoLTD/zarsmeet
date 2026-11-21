@@ -98,7 +98,9 @@ class MailController extends Controller
         $counts = $threads ? $this->mine()->whereIn('thread_key', $messages->pluck('thread_key')->filter()->unique()->values())->where('folder', '!=', 'trash')
             ->selectRaw('thread_key, count(*) n')->groupBy('thread_key')->pluck('n', 'thread_key') : collect();
 
-        return view('mailbox::index', $this->common() + ['messages' => $messages, 'folder' => $folder, 'search' => $s ?? '', 'labelId' => $label, 'counts' => $counts]);
+        $density = (string) (\Modules\Mailbox\Models\MailSetting::for($this->uid())->density ?? 'default'); // Gmail: Display density
+
+        return view('mailbox::index', $this->common() + ['messages' => $messages, 'folder' => $folder, 'search' => $s ?? '', 'labelId' => $label, 'counts' => $counts, 'density' => $density]);
     }
 
     public function show(Request $request, int $id)

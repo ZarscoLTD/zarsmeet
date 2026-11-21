@@ -22,6 +22,11 @@
             <label class="block text-sm font-medium text-gray-700">Colour theme for everybody (until a person picks their own in Preferences)
                 <select id="branding-default-accent" class="mt-1 w-full rounded-lg border-gray-300 shadow-sm sm:text-sm"><option value="">Indigo (default)</option><option value="brand">Our theme colour (above)</option>@foreach (\Modules\User\Models\UserPreference::ACCENTS as $k => [$l]) <option value="{{ $k }}">{{ $l }}</option>@endforeach</select></label>
             <label class="block text-sm font-medium text-gray-700">Footer text<textarea id="branding-footer" rows="2" class="mt-1 w-full rounded-lg border-gray-300 shadow-sm sm:text-sm"></textarea></label>
+            <div class="text-sm font-medium text-gray-700">Logo (public pages and sign-in; PNG / JPG / WebP, up to 1 MB)
+                <div class="mt-1 flex flex-wrap items-center gap-3"><img id="branding-logo-preview" alt="" class="hidden h-10 max-w-[160px] object-contain">
+                    <input type="file" id="branding-logo" accept="image/png,image/jpeg,image/webp" class="min-w-0 text-sm">
+                    <button type="button" id="save-logo" class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm">Upload logo</button></div>
+                <p class="mt-1 text-xs font-normal text-gray-500">With your own app name the public pages show only your brand: your name, logo, colour and footer, without our links and help chat.</p></div>
             <button type="button" id="save-branding" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Save branding</button>
         </div>
 
@@ -113,6 +118,8 @@
                     document.getElementById('branding-theme-color').value = data.theme_color || '#4f46e5';
                     document.getElementById('branding-footer').value = data.footer_text || '';
                     document.getElementById('branding-default-accent').value = data.default_accent || '';
+                    var pv = document.getElementById('branding-logo-preview');
+                    if (data.logo_path) { pv.src = '/storage/' + data.logo_path; pv.classList.remove('hidden'); }
                 });
             }
 
@@ -124,6 +131,16 @@
                     footer_text: document.getElementById('branding-footer').value,
                     default_accent: document.getElementById('branding-default-accent').value || null,
                 }).then(async function () { await MeetDialog.alert('Branding saved.'); }).catch(async function () { await MeetDialog.alert('Could not save branding.'); });
+            });
+
+            document.getElementById('save-logo').addEventListener('click', function () {
+                var f = document.getElementById('branding-logo').files[0];
+                if (!f) { MeetDialog.alert('Choose the logo file first.'); return; }
+                var fd = new FormData(); fd.append('logo', f);
+                axios.post('/api/v1/admin/settings/branding/logo', fd).then(async function (r) {
+                    var pv = document.getElementById('branding-logo-preview'); pv.src = r.data.data.logo_url; pv.classList.remove('hidden');
+                    await MeetDialog.alert('Logo saved.');
+                }).catch(async function (e) { await MeetDialog.alert((e.response && e.response.data && e.response.data.message) || 'Could not save the logo.'); });
             });
 
             function loadSmtp() {

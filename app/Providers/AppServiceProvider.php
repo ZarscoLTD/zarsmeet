@@ -38,6 +38,17 @@ class AppServiceProvider extends ServiceProvider
             $view->with('pwaThemeColor', BrandingSetting::current()->theme_color);
         });
 
+        // white-label (owner 2026-11-21): the public pages' product name = the admin's app name when it is the server's own brand
+        View::composer('site.*', function (ViewContract $view) {
+            try {
+                $name = trim((string) BrandingSetting::current()->app_name);
+            } catch (\Throwable) {
+                $name = '';
+            }
+            $own = $name !== '' && !in_array(strtolower($name), ['meet', 'zarsx meet', 'zars meet'], true);
+            $view->with(['siteName' => $own ? $name : 'ZARSX Meet', 'siteOwn' => $own]);
+        });
+
         $this->applyAdminConfiguredSmtp();
     }
 

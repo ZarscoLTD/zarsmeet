@@ -65,6 +65,7 @@ class MailSettingsController extends Controller
             'signature' => 'nullable|string|max:5000', 'vacation_on' => 'nullable|boolean', 'vacation_subject' => 'nullable|string|max:190',
             'vacation_body' => 'nullable|string|max:5000', 'vacation_until' => 'nullable|date', 'drive_archive' => 'nullable|boolean', 'contacts_sync' => 'nullable|boolean',
             'undo_seconds' => 'nullable|integer|in:0,10,20,30', 'conversations' => 'nullable|boolean', 'forward_to' => 'nullable|email|max:190',
+            'spam_days' => 'nullable|integer|in:0,7,14,30,60', 'trash_days' => 'nullable|integer|in:0,7,14,30,60', 'density' => 'nullable|in:default,comfortable,compact',
         ]);
         $domain = strtolower((string) config('mailbox.domain'));
         if (!empty($data['forward_to']) && $domain !== '' && str_ends_with(strtolower($data['forward_to']), '@' . $domain)) {
@@ -77,6 +78,7 @@ class MailSettingsController extends Controller
             'drive_archive' => (bool) ($data['drive_archive'] ?? false), 'contacts_sync' => (bool) ($data['contacts_sync'] ?? false),
             'undo_seconds' => (int) ($data['undo_seconds'] ?? 0), 'conversations' => (bool) ($data['conversations'] ?? false),
             'forward_to' => $data['forward_to'] ?? null,
+            'spam_days' => (int) ($data['spam_days'] ?? 30), 'trash_days' => (int) ($data['trash_days'] ?? 30), 'density' => $data['density'] ?? 'default',
         ])->save();
 
         return back()->with('status', __('Settings saved.'));
@@ -229,6 +231,36 @@ class MailSettingsController extends Controller
         \Modules\Mailbox\Models\MailContactGroup::where('user_id', Auth::id())->whereKey($id)->delete();
 
         return back();
+    }
+
+    /** Blocked senders (Gmail "Blocked addresses"): a filter From = address -> Spam, and what is already here moves to Spam. */
+    public function block(Request $request)
+    {
+        $email = strtolower(trim((string) $request->validate(['email' => 'required|email|max:190'])['email']));
+        MailFilter::firstOrCreate(['user_id' => Auth::id(), 'field' => 'from', 'contains' => $email], ['action' => 'folder', 'value' => 'spam']);
+        $n = MailMessage::where('user_id', Auth::id())->where('from_email', $email)->whereIn('folder', ['inbox', 'archive'])->update(['folder' => 'spam']);
+
+        return back()->with('status', __(':e is blocked - their mail goes to Spam (:n moved now).', ['e' => $email, 'n' => $n]));
+    }
+
+    /** Import mail (Gmail "Import mail"): a Gmail Takeout / Thunderbird .mbox file or one .eml into Inbox or Archive. */
+    public function importMail(Request $request)
+    {
+        $d = $request->validate(['file' => 'required|file|max:204800', 'account' => 'nullable|integer', 'folder' => 'required|in:inbox,archive']);
+        $name = strtolower((string) $request->file('file')->getClientOriginalName());
+        if (!preg_match('/\.(eml|mbox|mbx)$/', $name) && str_contains($name, '.')) {
+            return back()->withErrors(['file' => __('Choose an .eml or .mbox file (Gmail Takeout gives .mbox).')]);
+        }
+        $q = MailAccount::where('user_id', Auth::id());
+        $account = !empty($d['account']) ? (clone $q)->findOrFail($d['account']) : ((clone $q)->where('is_default', true)->first() ?? (clone $q)->first());
+        if (!$account) {
+            return back()->withErrors(['file' => __('Add a mailbox first.')]);
+        }
+        @set_time_limit(0);
+        $r = Mailbox::import($account, $request->file('file')->getRealPath(), $d['folder']);
+
+        return back()->with('status', __(':n mails imported into :f of :a.', ['n' => $r['imported'], 'f' => $d['folder'] === 'inbox' ? __('Inbox') : __('Archive'), 'a' => $account->email])
+            . ($r['skipped'] ? ' ' . __(':s skipped (already there, or the mailbox is full).', ['s' => $r['skipped']]) : ''));
     }
 
     public function removeFilter(int $id)

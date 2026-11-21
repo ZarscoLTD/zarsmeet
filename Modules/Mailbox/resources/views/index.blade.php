@@ -40,7 +40,7 @@
 
                     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
                         @forelse ($messages as $m)
-                            <div data-row class="flex items-start gap-3 border-b border-gray-50 px-3 py-3 last:border-0 {{ $m->seen ? '' : 'bg-brand-50/40' }}">
+                            <div data-row class="flex items-start gap-3 border-b border-gray-50 px-3 {{ ['compact' => 'py-1.5 text-[13px]', 'comfortable' => 'py-4'][$density ?? 'default'] ?? 'py-3' }} last:border-0 {{ $m->seen ? '' : 'bg-brand-50/40' }}">
                                 <input type="checkbox" name="ids[]" value="{{ $m->id }}" class="mt-1" aria-label="{{ __('Select') }}">
                                 <button formaction="{{ route('mail.act', $m->id) }}" name="action" value="{{ $m->starred ? 'unstar' : 'star' }}" data-star
                                     class="mt-0.5 text-lg leading-none {{ $m->starred ? 'text-amber-400' : 'text-gray-300 hover:text-gray-500' }}" aria-label="{{ $m->starred ? __('Unstar') : __('Star') }}">{{ $m->starred ? '★' : '☆' }}</button>
