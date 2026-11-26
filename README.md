@@ -4,6 +4,22 @@ Chat, voice and video calls, meetings with captions, recording and breakout room
 Community edition 2.1.0 of ZARSX Meet by Zars Company (ZARSCO). Free to use, no licence key and no fee (see LICENSE for
 the short terms). Only the basic needs; updated when needed.
 
+## Features
+
+- Team chat with groups, files, reactions and search
+- Voice and video calls, meetings with captions, recording, screen sharing and breakout rooms
+- Mail and calendar on your own domain
+- Self-hosted on your own server: your data stays with you
+- Works in the browser and as an Android app (full ZARSX Meet)
+
+## People also search for
+
+Free video conferencing software, self-hosted video meetings, Zoom alternative, Google Meet alternative, Microsoft Teams alternative,
+team chat app, Slack alternative, self-hosted chat server, video calling with recording and captions, Laravel video conferencing,
+business mail and calendar server, free meeting software for schools and offices.
+
+The full ZARSX Meet (ready to use, updates and support): https://meet.zarsx.in - all ZARSX products: https://insights.zarsx.in/products
+
 ## Install
 
 Needs PHP 8.4 with the usual Laravel extensions, Composer, MySQL / MariaDB (or SQLite for trying it out) and Node 20 for the assets.
