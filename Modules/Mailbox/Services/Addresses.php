@@ -7,7 +7,7 @@ use Modules\Authentication\Models\User;
 use Modules\Mailbox\Models\MailAccount;
 
 /**
- * Personal ZARSX addresses: <chosen name><suffix>@<domain>, e.g. rahul.user@zarsx.in. The suffix keeps them apart from the
+ * Personal Zarsx addresses: <chosen name><suffix>@<domain>, e.g. rahul.user@zarsx.in. The suffix keeps them apart from the
  * company's own cPanel mailboxes on the same domain (cPanel delivers those itself; the rest reach Meet through the catch-all pipe).
  */
 class Addresses
@@ -80,7 +80,7 @@ class Addresses
         }
         // one address plus up to two more (aliases): all reach the same person, each can be the sender
         if (MailAccount::where('user_id', $user->id)->where('kind', 'local')->count() >= $max) {
-            throw ValidationException::withMessages(['local' => $max === 1 ? __('You already have a ZARSX address.') : __('You already have :n ZARSX addresses.', ['n' => $max])]);
+            throw ValidationException::withMessages(['local' => $max === 1 ? __('You already have a Zarsx address.') : __('You already have :n Zarsx addresses.', ['n' => $max])]);
         }
         $email = self::make($name);
         if (in_array($name, self::RESERVED, true) || MailAccount::where('email', $email)->exists()) {

@@ -43,7 +43,7 @@ class CpanelMail
     public static function pipeScript(): string
     {
         $file = self::home() . '/zarsx-meet-mail-pipe.php';
-        $body = '#!' . self::phpBinary() . " -q\n<?php\n// made by ZARSX Meet (mail:cpanel-setup): pipes one e-mail into Meet. cPanel > Email > Default Address > Pipe to a Program: zarsx-meet-mail-pipe.php\n"
+        $body = '#!' . self::phpBinary() . " -q\n<?php\n// made by Zarsx Meet (mail:cpanel-setup): pipes one e-mail into Meet. cPanel > Email > Default Address > Pipe to a Program: zarsx-meet-mail-pipe.php\n"
             . '$_SERVER[\'argv\'] = [\'artisan\', \'mailbox:pipe\'];' . "\n" . '$_SERVER[\'argc\'] = 2;' . "\n" . 'chdir(' . var_export(base_path(), true) . ");\n"
             . 'require ' . var_export(base_path('artisan'), true) . ";\n";
         if (@file_get_contents($file) !== $body) {
@@ -96,10 +96,10 @@ class CpanelMail
             if (str_contains($now, basename($script))) {
                 return ['status' => 'ok', 'message' => "Catch-all of $domain already goes to Meet."];
             }
-            // ONE pipe for all ZARSX mail (owner 2026-11-14): Insights by ZARSX' router zarsx-mail-pipe.php hands <name>.user@ mail
+            // ONE pipe for all Zarsx mail (owner 2026-11-14): Insights by Zarsx' router zarsx-mail-pipe.php hands <name>.user@ mail
             // to Meet (this pipe script) and the rest to Insights Mail Hub - Meet never takes the catch-all away from it
             if (str_contains($now, 'zarsx-mail-pipe.php')) {
-                return ['status' => 'ok', 'message' => "Catch-all of $domain goes to the ZARSX mail router, which hands Meet its mail."];
+                return ['status' => 'ok', 'message' => "Catch-all of $domain goes to the Zarsx mail router, which hands Meet its mail."];
             }
             self::call('Email', 'set_default_address', ['domain' => $domain, 'fwdopt' => 'pipe', 'pipefwd' => $script]);
 

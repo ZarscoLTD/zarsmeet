@@ -1,6 +1,6 @@
 <?php
 /**
- * ZARSX Meet - web installer for a NEW server (cPanel or VPS). The domain's document root points at public/.
+ * Zarsx Meet - web installer for a NEW server (cPanel or VPS). The domain's document root points at public/.
  *
  * 1. Upload and extract the release zip into the Meet folder (vendor/ and public/build/ are inside the zip).
  * 2. Open https://<domain>/install.php . The first visit writes a one-time code to storage/app/install-code.txt -
@@ -24,7 +24,7 @@ function h(?string $s): string
 function page(string $title, string $body): void
 {
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
-        . '<title>' . h($title) . ' - ZARSX Meet installer</title><style>'
+        . '<title>' . h($title) . ' - Zarsx Meet installer</title><style>'
         . 'body{margin:0;background:#f5f6fa;color:#14161f;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:820px;margin:0 auto;padding:20px 16px}'
         . '.card{background:#fff;border:1px solid #e3e5ec;border-radius:14px;padding:18px;margin:14px 0}h1{font-size:1.5rem;margin:6px 0}h2{font-size:1.1rem;margin:0 0 10px}'
         . 'table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px solid #eef0f5}.ok{color:#15803d;font-weight:600}.bad{color:#b91c1c;font-weight:600}'
@@ -33,7 +33,7 @@ function page(string $title, string $body): void
         . 'button{background:#4f46e5;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;cursor:pointer}button:disabled{opacity:.5}'
         . '.alert{border-radius:10px;padding:12px 14px;margin:12px 0}.alert.bad{background:#fef2f2;color:#991b1b}.alert.ok{background:#f0fdf4;color:#166534}.alert.warn{background:#fffbeb;color:#92400e}'
         . 'pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f8;border-radius:8px;padding:10px;font-size:13px}</style></head><body><main>'
-        . '<div class="help">ZARSX Meet installer</div><h1>' . h($title) . '</h1>' . $body . '</main></body></html>';
+        . '<div class="help">Zarsx Meet installer</div><h1>' . h($title) . '</h1>' . $body . '</main></body></html>';
     exit;
 }
 
@@ -127,14 +127,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $url = rtrim((string) $_POST['app_url'], '/');
         $host = (string) parse_url($url, PHP_URL_HOST);
         $set = [
-            'APP_NAME' => '"ZARSX Meet"', 'APP_ENV' => 'production', 'APP_KEY' => 'base64:' . base64_encode(random_bytes(32)), 'APP_DEBUG' => 'false', 'APP_URL' => $q($url),
+            'APP_NAME' => '"Zarsx Meet"', 'APP_ENV' => 'production', 'APP_KEY' => 'base64:' . base64_encode(random_bytes(32)), 'APP_DEBUG' => 'false', 'APP_URL' => $q($url),
             'DB_CONNECTION' => 'mysql', 'DB_HOST' => $q((string) $_POST['db_host']), 'DB_PORT' => (string) (int) $_POST['db_port'], 'DB_DATABASE' => $q((string) $_POST['db_name']),
             'DB_USERNAME' => $q((string) $_POST['db_user']), 'DB_PASSWORD' => $q((string) ($_POST['db_pass'] ?? '')),
             'SESSION_SECURE_COOKIE' => str_starts_with($url, 'https') ? 'true' : 'false', 'SESSION_DOMAIN' => $q($host),
             'MAIL_MAILER' => trim((string) ($_POST['mail_host'] ?? '')) !== '' ? 'smtp' : 'log', 'MAIL_HOST' => $q((string) ($_POST['mail_host'] ?? '')),
             'MAIL_PORT' => (string) (int) ($_POST['mail_port'] ?: 465), 'MAIL_USERNAME' => $q((string) ($_POST['mail_user'] ?? '')), 'MAIL_PASSWORD' => $q((string) ($_POST['mail_pass'] ?? '')),
             'MAIL_ENCRYPTION' => (int) ($_POST['mail_port'] ?: 465) === 587 ? 'tls' : 'ssl', 'MAIL_FROM_ADDRESS' => $q((string) (($_POST['mail_from'] ?? '') ?: $_POST['admin_email'])),
-            'MAIL_FROM_NAME' => '"ZARSX Meet"',
+            'MAIL_FROM_NAME' => '"Zarsx Meet"',
         ];
         $lines = preg_split('/\R/', (string) file_get_contents(ROOT . '/.env.example'));
         $seen = [];
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $lines[] = $k . '=' . $v;
             }
         }
-        array_unshift($lines, '# ZARSX Meet - written by install.php on ' . date('Y-m-d H:i'));
+        array_unshift($lines, '# Zarsx Meet - written by install.php on ' . date('Y-m-d H:i'));
         if (is_file(ROOT . '/.env')) {
             @copy(ROOT . '/.env', ROOT . '/.env.before-install-' . date('YmdHis'));
         }
@@ -199,7 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         file_put_contents(ROOT . '/storage/installed', 'Installed ' . date('c') . "\n");
         @unlink($codeFile);
         $cron = '/opt/cpanel/ea-php84/root/usr/bin/php ' . ROOT . '/artisan schedule:run >> /dev/null 2>&1';
-        page('Installed', '<div class="alert ok">ZARSX Meet is installed.</div><div class="card"><h2>Next steps</h2><ol>'
+        page('Installed', '<div class="alert ok">Zarsx Meet is installed.</div><div class="card"><h2>Next steps</h2><ol>'
             . '<li>Sign in at <a href="' . h($url) . '/login">' . h($url) . '/login</a> as ' . h($email) . '.</li>'
             . '<li>cPanel &gt; Cron Jobs: add (every minute) <pre>' . h($cron) . '</pre> (PHP 8.4; if that path does not exist, use the PHP 8.4 path cPanel shows in MultiPHP).</li>'
             . '<li>Mail addresses for your people (optional): Meet &gt; Mail settings shows the one cPanel step (the mail pipe).</li>'
@@ -217,7 +217,7 @@ $err = $errors ? '<div class="alert bad"><ul>' . implode('', array_map(fn ($e) =
 $f = fn ($name, $label, $type = 'text', $help = '') => '<label for="' . $name . '">' . h($label) . '<input id="' . $name . '" name="' . $name . '" type="' . $type . '" value="'
     . ($type === 'password' ? '' : h((string) ($old[$name] ?? ''))) . '">' . ($help ? '<span class="help">' . h($help) . '</span>' : '') . '</label>';
 
-page('Install ZARSX Meet', $err . '<div class="card"><h2>1. Server check</h2><table><tbody>' . $rows . '</tbody></table></div>'
+page('Install Zarsx Meet', $err . '<div class="card"><h2>1. Server check</h2><table><tbody>' . $rows . '</tbody></table></div>'
     . '<form method="post" class="card"><h2>2. Settings</h2><input type="hidden" name="csrf" value="' . h($_SESSION['install_csrf']) . '"><div class="grid">'
     . $f('install_code', 'Install code', 'text', 'From storage/app/install-code.txt: proves you have access to the server files.') . $f('app_url', 'Address of Meet', 'url')
     . $f('db_host', 'Database host') . $f('db_port', 'Database port', 'number') . $f('db_name', 'Database name') . $f('db_user', 'Database user') . $f('db_pass', 'Database password', 'password')

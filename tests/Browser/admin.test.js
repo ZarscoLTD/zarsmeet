@@ -215,7 +215,7 @@ test('the PWA manifest and service worker are reachable and installable metadata
     await closeSession(admin);
 });
 
-test('the header shows the real ZARSX logo mark, the app version, and a working install button once beforeinstallprompt fires', async () => {
+test('the header shows the real Zarsx logo mark, the app version, and a working install button once beforeinstallprompt fires', async () => {
     const admin = await loginAs(USERS.admin);
     await admin.page.goto(absoluteUrl('/dashboard'), { waitUntil: 'networkidle0' });
 

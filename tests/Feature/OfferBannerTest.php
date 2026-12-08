@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
-/** The festive offer set in Insights by ZARSX shows on Meet's pages; nothing breaks when Insights is not reachable. */
+/** The festive offer set in Insights by Zarsx shows on Meet's pages; nothing breaks when Insights is not reachable. */
 class OfferBannerTest extends TestCase
 {
     use RefreshDatabase;
@@ -39,7 +39,7 @@ class OfferBannerTest extends TestCase
         Http::fake(['*/api/public/offer*' => Http::response(['offer' => ['title' => 'Diwali 2026: every app free', 'theme' => 'diwali', 'festival' => 'Diwali', 'colors' => ['#f59e0b', '#b91c1c'],
             'emoji' => '🪔', 'cta_url' => 'https://insights.zarsx.in/pricing', 'offline_text' => 'Offline edition: Rs 4,999']])]);
         $html = Blade::render('<x-offer-banner :compact="true" />');
-        $this->assertStringContainsString('Happy Diwali! Best wishes from ZARSX.', $html);
+        $this->assertStringContainsString('Happy Diwali! Best wishes from Zarsx.', $html);
         $this->assertStringContainsString('Check the offer', $html);
         $this->assertStringNotContainsString('every app free', $html);
         $this->assertStringNotContainsString('Offline edition', $html);

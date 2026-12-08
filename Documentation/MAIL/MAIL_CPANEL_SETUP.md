@@ -4,12 +4,12 @@ For the person who runs the server. Everything below is done once. Users then cr
 
 ## 1. Choose the mail domain
 
-Personal ZARSX addresses look like `name.user@zarsx.in` (owner decision 2026-10-20: everyone gets `firstname.lastname@zarsx.in`
-from Meet; ZARSX Insights hosts only customers' own company domains). Use **`zarsx.in`** itself. Mailboxes that already exist
+Personal Zarsx addresses look like `name.user@zarsx.in` (owner decision 2026-10-20: everyone gets `firstname.lastname@zarsx.in`
+from Meet; Zarsx Insights hosts only customers' own company domains). Use **`zarsx.in`** itself. Mailboxes that already exist
 in cPanel (for example `you@zarsx.in`) keep working: cPanel delivers to its own mailboxes and forwarders first and hands
 only the other addresses to the Default Address below. The `.user` part keeps personal addresses apart from the company's own cPanel mailboxes.
 
-ZARSX Insights shows the same mailbox in its Mail Hub through Meet's mail API (`/api/insights/mail/*`, signed with the shared
+Zarsx Insights shows the same mailbox in its Mail Hub through Meet's mail API (`/api/insights/mail/*`, signed with the shared
 `INSIGHTS_SSO_SECRET` that Insights > Control center > Integrations > Meet also holds): Insights users create the address there,
 new mail is pulled every hour and mail written in Insights is sent by Meet.
 (A subdomain such as `mail.zarsx.in` also works if you prefer to keep the two apart.)
@@ -41,8 +41,8 @@ Check everything in cPanel > Email Deliverability: all items must be green, othe
 
 Since 1.3.4 Meet does this by itself (`php artisan mail:cpanel-setup`, on every update and daily): it writes
 `~/zarsx-meet-mail-pipe.sh` and sets the domain's Default Address to pipe into it through the cPanel API. It needs either a
-hosting where PHP may run the `uapi` command, or `CPANEL_API_TOKEN` (+ `CPANEL_USER`) in `.env` - in ZARSX Insights:
-Control center > Environment > ZARSX Meet. `storage/app/cpanel-mail.json` shows the last result, and admins see it in Meet > Mail > Settings > **Mail server (admins)**
+hosting where PHP may run the `uapi` command, or `CPANEL_API_TOKEN` (+ `CPANEL_USER`) in `.env` - in Zarsx Insights:
+Control center > Environment > Zarsx Meet. `storage/app/cpanel-mail.json` shows the last result, and admins see it in Meet > Mail > Settings > **Mail server (admins)**
 with a "Set it now" button and the time mail last came in (since 1.4.1). The manual steps below are
 only needed when neither is available.
 

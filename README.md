@@ -1,7 +1,7 @@
-# ZARSX Meet Community
+# Zarsx Meet Community
 
 Chat, voice and video calls, meetings with captions, recording and breakout rooms, mail and calendar - self-hosted.
-Community edition 2.1.0 of ZARSX Meet by Zars Company (ZARSCO). Free to use, no licence key and no fee (see LICENSE for
+Community edition 2.1.0 of Zarsx Meet by Zars Company (ZARSCO). Free to use, no licence key and no fee (see LICENSE for
 the short terms). Only the basic needs; updated when needed.
 
 ## Features
@@ -10,7 +10,7 @@ the short terms). Only the basic needs; updated when needed.
 - Voice and video calls, meetings with captions, recording, screen sharing and breakout rooms
 - Mail and calendar on your own domain
 - Self-hosted on your own server: your data stays with you
-- Works in the browser and as an Android app (full ZARSX Meet)
+- Works in the browser and as an Android app (full Zarsx Meet)
 
 ## People also search for
 
@@ -18,7 +18,7 @@ Free video conferencing software, self-hosted video meetings, Zoom alternative, 
 team chat app, Slack alternative, self-hosted chat server, video calling with recording and captions, Laravel video conferencing,
 business mail and calendar server, free meeting software for schools and offices.
 
-The full ZARSX Meet (ready to use, updates and support): https://meet.zarsx.in - all ZARSX products: https://insights.zarsx.in/products
+The full Zarsx Meet (ready to use, updates and support): https://meet.zarsx.in - all Zarsx products: https://insights.zarsx.in/products
 
 ## Install
 
@@ -34,9 +34,9 @@ Push notifications need your own Firebase project (FIREBASE_* in .env); meeting 
 
 ## Not included
 
-The hosted ZARSX services (zarsx.in addresses, the managed TURN relay, Insights single sign-on) are not part of this edition.
+The hosted Zarsx services (zarsx.in addresses, the managed TURN relay, Insights single sign-on) are not part of this edition.
 
 ## Want it ready to use?
 
-Use the hosted ZARSX Meet at https://meet.zarsx.in - free for chat, calls and meetings, business mail from Rs 49 per user a month
+Use the hosted Zarsx Meet at https://meet.zarsx.in - free for chat, calls and meetings, business mail from Rs 49 per user a month
 (https://meet.zarsx.in/pricing). Every feature, signed updates and help from our team, nothing to install.

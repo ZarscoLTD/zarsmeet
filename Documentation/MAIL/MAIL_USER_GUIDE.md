@@ -3,9 +3,9 @@
 Open **Mail** in the Meet menu.
 
 ## Get started
-- **Your free ZARSX address**: Mail > Mail settings > "Get your free ZarsMeet address", choose a name, Create. Your address
-  is *yourname*.user@zarsx.in (for example rahul.k.user@zarsx.in). You get 30 MB free (ZARSX Insights customers get the size
-  of their package). ZARSX Insights users can also create it, read it and send from it in Insights > Mail; both show the
+- **Your free Zarsx address**: Mail > Mail settings > "Get your free ZarsMeet address", choose a name, Create. Your address
+  is *yourname*.user@zarsx.in (for example rahul.k.user@zarsx.in). You get 30 MB free (Zarsx Insights customers get the size
+  of their package). Zarsx Insights users can also create it, read it and send from it in Insights > Mail; both show the
   same mailbox.
 - **Bring your other mail**: Mail settings > "Add an e-mail account". Pick Gmail, Yahoo, Rediffmail, Zoho, Outlook or
   "Other", type the e-mail and password, press **Test and add**. Most providers need an *app password* when two-step login

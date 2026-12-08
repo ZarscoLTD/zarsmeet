@@ -8,8 +8,8 @@
             </div>@endif
             @if ($accounts->isEmpty())
                 <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-                    <h1 class="text-xl font-semibold text-gray-900">{{ __('Welcome to ZARSX Meet Mail') }}</h1>
-                    <p class="mt-2 text-sm text-gray-600">{{ __('Get a free ZARSX Meet address, or bring your Gmail, Yahoo, Rediffmail, Zoho or Outlook account and read everything in one place.') }}</p>
+                    <h1 class="text-xl font-semibold text-gray-900">{{ __('Welcome to Zarsx Meet Mail') }}</h1>
+                    <p class="mt-2 text-sm text-gray-600">{{ __('Get a free Zarsx Meet address, or bring your Gmail, Yahoo, Rediffmail, Zoho or Outlook account and read everything in one place.') }}</p>
                     <a href="{{ route('mail.settings') }}" class="mt-4 inline-flex rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white">{{ __('Set up mail') }}</a>
                 </div>
             @else

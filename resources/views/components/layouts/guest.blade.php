@@ -4,25 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
-        // white-label (owner 2026-11-21): a server with its own app name shows it instead of ZARSX Meet
+        // white-label (owner 2026-11-21): a server with its own app name shows it instead of Zarsx Meet
         try { $wlName = trim((string) \Modules\Admin\Models\BrandingSetting::current()->app_name); } catch (\Throwable) { $wlName = ''; }
         $wlName = $wlName !== '' && !in_array(strtolower($wlName), ['meet', 'zarsx meet', 'zars meet'], true) ? $wlName : null;
         // SEO: only the sign-in and sign-up pages are for search engines; the rest of the guest pages (reset links, codes, invites) are not
         $indexable = request()->routeIs('login', 'register');
-        $seoTitle = ($wlName ?: 'ZARSX Meet') . ' - chat, calls, video meetings and business mail in one app';
-        $seoText = ($wlName ?: 'ZARSX Meet') . ': WhatsApp-like chat, voice and video calls, video meetings with captions, recording and breakout rooms, and business mail - on the phone and the computer.';
+        $seoTitle = ($wlName ?: 'Zarsx Meet') . ' - chat, calls, video meetings and business mail in one app';
+        $seoText = ($wlName ?: 'Zarsx Meet') . ': WhatsApp-like chat, voice and video calls, video meetings with captions, recording and breakout rooms, and business mail - on the phone and the computer.';
     @endphp
-    <title>{{ $wlName ? preg_replace('/\b(ZARSX )?Meet\b/', $wlName, $title ?? 'Meet') : ($title ?? 'Meet') }}</title>
+    <title>{{ $wlName ? preg_replace('/\b(Zarsx )?Meet\b/', $wlName, $title ?? 'Meet') : ($title ?? 'Meet') }}</title>
     @if ($indexable)
     <meta name="description" content="{{ $seoText }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:type" content="website"><meta property="og:site_name" content="{{ $wlName ?: 'ZARSX Meet' }}">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="{{ $wlName ?: 'Zarsx Meet' }}">
     <meta property="og:title" content="{{ $seoTitle }}"><meta property="og:description" content="{{ $seoText }}">
     <meta property="og:url" content="{{ url()->current() }}"><meta property="og:image" content="{{ asset('icons/icon-512.png') }}">
     <meta name="twitter:card" content="summary">
-    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => 'ZARSX Meet',
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => 'Zarsx Meet',
         'applicationCategory' => 'CommunicationApplication', 'operatingSystem' => 'Web, Android', 'description' => $seoText, 'url' => url('/'),
-        'publisher' => ['@type' => 'Organization', 'name' => 'ZARSX', 'url' => 'https://zarsx.in']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        'publisher' => ['@type' => 'Organization', 'name' => 'Zarsx', 'url' => 'https://zarsx.in']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @else
     <meta name="robots" content="noindex, nofollow">
     @endif

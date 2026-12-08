@@ -13,7 +13,7 @@
                         <div class="min-w-0">
                             <div class="break-all font-medium text-gray-900">{{ $a->email }} @if ($a->is_default)<span class="rounded bg-brand-50 px-2 text-xs text-brand-700">{{ __('default') }}</span>@endif</div>
                             <div class="text-xs text-gray-500">
-                                {{ $a->kind === 'local' ? __('ZARSX Meet address') : ($a->kind === 'google' ? __('Gmail (Google connected)') : ($a->kind === 'insights' ? __('Company mailbox (Insights by ZARSX)') : ($presets[$a->provider]['label'] ?? 'IMAP'))) }}
+                                {{ $a->kind === 'local' ? __('Zarsx Meet address') : ($a->kind === 'google' ? __('Gmail (Google connected)') : ($a->kind === 'insights' ? __('Company mailbox (Insights by Zarsx)') : ($presets[$a->provider]['label'] ?? 'IMAP'))) }}
                                 @if ($a->last_sync_at) · {{ __('synced :t', ['t' => $a->last_sync_at->diffForHumans()]) }}@endif
                                 @if ($a->last_error)<span class="text-red-600"> · {{ $a->last_error }}</span>@endif
                             </div>
@@ -21,7 +21,7 @@
                         <div class="flex flex-wrap gap-2">
                             @if ($a->kind !== 'local')<form method="POST" action="{{ route('mail.settings.accounts.sync', $a->id) }}">@csrf<button class="rounded-lg border border-gray-200 px-3 py-1">{{ __('Sync now') }}</button></form>@endif
                             @unless ($a->is_default)<form method="POST" action="{{ route('mail.settings.accounts.default', $a->id) }}">@csrf<button class="rounded-lg border border-gray-200 px-3 py-1">{{ __('Make default') }}</button></form>@endunless
-                            <form method="POST" action="{{ route('mail.settings.accounts.remove', $a->id) }}" onsubmit="return confirm('{{ __('Remove this account and its mail from ZARSX Meet?') }}')">@csrf @method('DELETE')<button class="rounded-lg px-3 py-1 text-red-600 hover:bg-red-50">{{ __('Remove') }}</button></form>
+                            <form method="POST" action="{{ route('mail.settings.accounts.remove', $a->id) }}" onsubmit="return confirm('{{ __('Remove this account and its mail from Zarsx Meet?') }}')">@csrf @method('DELETE')<button class="rounded-lg px-3 py-1 text-red-600 hover:bg-red-50">{{ __('Remove') }}</button></form>
                         </div>
                     </div>
                 @empty
@@ -32,7 +32,7 @@
                     <form method="POST" action="{{ route('mail.settings.insights') }}" class="mt-5 rounded-xl bg-gray-50 p-4">
                         @csrf
                         <h3 class="text-sm font-semibold text-gray-900">{{ __('Company mailboxes') }}</h3>
-                        <p class="text-xs text-gray-500">{{ __('Read and answer the mailboxes your organization gave you in Insights by ZARSX (your company domain) here in Meet. Login used: :e', ['e' => $insightsLogin]) }}</p>
+                        <p class="text-xs text-gray-500">{{ __('Read and answer the mailboxes your organization gave you in Insights by Zarsx (your company domain) here in Meet. Login used: :e', ['e' => $insightsLogin]) }}</p>
                         @error('insights')<p class="mt-2 text-xs text-red-600">{{ $message }}</p>@enderror
                         <button class="mt-3 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">{{ $accounts->where('kind', 'insights')->count() ? __('Check for new company mailboxes') : __('Add my company mailboxes') }}</button>
                     </form>
@@ -42,7 +42,7 @@
                 @if ($domain && $own < \Modules\Mailbox\Services\Addresses::MAX)
                     <form method="POST" action="{{ route('mail.settings.address') }}" class="mt-5 rounded-xl bg-gray-50 p-4">
                         @csrf
-                        <h3 class="text-sm font-semibold text-gray-900">{{ $own ? __('Add another address (alias)') : __('Get your free ZARSX Meet address') }}</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $own ? __('Add another address (alias)') : __('Get your free Zarsx Meet address') }}</h3>
                         <p class="text-xs text-gray-500">{{ $own ? __('Mail to it comes to you too, and you can send from it (choose it in From). Up to :n addresses.', ['n' => \Modules\Mailbox\Services\Addresses::MAX]) : __(':n MB free. Connect Google to keep older mail in your Google Drive.', ['n' => config('mailbox.free_quota_mb')]) }}</p>
                         <div class="mt-2 flex flex-wrap items-center gap-2">
                             <input name="local" value="{{ old('local') }}" required pattern="[A-Za-z0-9._-]{3,30}" class="!w-56" placeholder="yourname">
@@ -71,7 +71,7 @@
                             <p class="font-medium">{{ __('How to fix it (once):') }}</p>
                             <ol class="mt-1 list-decimal space-y-1 pl-5">
                                 <li>{{ __('cPanel > Security > Manage API Tokens > Create: name it "meet", no expiry. Copy the token.') }}</li>
-                                <li>{{ __('Put it in Meet\'s .env as CPANEL_API_TOKEN, and the cPanel user name as CPANEL_USER (in Insights by ZARSX: Control center > Environment > ZARSX Meet).') }}</li>
+                                <li>{{ __('Put it in Meet\'s .env as CPANEL_API_TOKEN, and the cPanel user name as CPANEL_USER (in Insights by Zarsx: Control center > Environment > Zarsx Meet).') }}</li>
                                 <li>{{ __('Press "Set it now" below. The line above turns green.') }}</li>
                             </ol>
                             <p class="mt-2">{{ __('Without a token: cPanel > Email > Default Address > domain :d > Advanced Options > Pipe to a Program, and type exactly:', ['d' => $domain]) }}
@@ -83,10 +83,10 @@
                 </div>
             @endif
 
-            {{-- phone mail apps (Gmail, Outlook, iPhone Mail) over Exchange ActiveSync: one app password per phone (ported from Insights by ZARSX 2026-11-10) --}}
+            {{-- phone mail apps (Gmail, Outlook, iPhone Mail) over Exchange ActiveSync: one app password per phone (ported from Insights by Zarsx 2026-11-10) --}}
             <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm" id="phones">
                 <h2 class="text-lg font-semibold text-gray-900">{{ __('Mail on your phone') }}</h2>
-                <p class="mt-1 text-sm text-gray-600">{{ __('Add your ZARSX address to Gmail, Outlook or iPhone Mail as an "Exchange" account: e-mail = your address, server = :h, password = an app password made here (one per phone, never your Meet password).', ['h' => request()->getHost()]) }}</p>
+                <p class="mt-1 text-sm text-gray-600">{{ __('Add your Zarsx address to Gmail, Outlook or iPhone Mail as an "Exchange" account: e-mail = your address, server = :h, password = an app password made here (one per phone, never your Meet password).', ['h' => request()->getHost()]) }}</p>
                 @if (session('app_password'))<p class="mt-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">{{ __('Your new app password (shown only now):') }} <b class="font-mono text-base">{{ session('app_password') }}</b></p>@endif
                 @foreach (\Modules\Mailbox\Models\MailAppPassword::where('user_id', auth()->id())->orderBy('id')->get() as $ap)
                     <div class="mt-2 flex items-center justify-between gap-3 border-t border-gray-100 pt-2 text-sm"><span>{{ $ap->name }} <span class="text-gray-500">(...{{ $ap->hint }})</span></span>
@@ -99,7 +99,7 @@
 
             <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm" id="google">
                 <h2 class="text-lg font-semibold text-gray-900">{{ __('Google (free)') }}</h2>
-                <p class="mt-1 text-sm text-gray-600">{{ __('Connect once: your Gmail comes into ZARSX Meet, older ZARSX Meet mail moves to a "ZARSX Meet Mail" folder in your Google Drive (so your mailbox never fills up) and your Google contacts become address suggestions. Everything syncs every hour.') }}</p>
+                <p class="mt-1 text-sm text-gray-600">{{ __('Connect once: your Gmail comes into Zarsx Meet, older Zarsx Meet mail moves to a "Zarsx Meet Mail" folder in your Google Drive (so your mailbox never fills up) and your Google contacts become address suggestions. Everything syncs every hour.') }}</p>
                 @if ($settings->google_email)
                     <p class="mt-3 text-sm">{{ __('Connected as :e', ['e' => $settings->google_email]) }} @if ($settings->google_synced_at)<span class="text-gray-500">· {{ __('last sync :t', ['t' => $settings->google_synced_at->diffForHumans()]) }}</span>@endif</p>
                     @if ($settings->google_error)<p class="text-sm text-red-600">{{ $settings->google_error }}</p>@endif
@@ -158,7 +158,7 @@
                 <label class="block text-sm">{{ __('Message') }}<textarea name="vacation_body" rows="3" class="mt-1">{{ old('vacation_body', $settings->vacation_body) }}</textarea></label>
                 <label class="block text-sm font-medium text-gray-700">{{ __('Mail on your phone: also send a copy of every new mail to') }}
                     <input type="email" name="forward_to" value="{{ old('forward_to', $settings->forward_to) }}" placeholder="you@gmail.com" class="mt-1">
-                    <span class="block text-xs font-normal text-gray-500">{{ __('Your phone\'s mail app (Gmail, Outlook, Apple Mail) then shows your Meet mail without any server settings. Or use the ZARSX Meet app itself. Leave empty for no copies.') }}</span>
+                    <span class="block text-xs font-normal text-gray-500">{{ __('Your phone\'s mail app (Gmail, Outlook, Apple Mail) then shows your Meet mail without any server settings. Or use the Zarsx Meet app itself. Leave empty for no copies.') }}</span>
                     @error('forward_to')<span class="block text-xs text-red-600">{{ $message }}</span>@enderror</label>
                 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="drive_archive" value="1" @checked($settings->drive_archive)> {{ __('Move older mail to my Google Drive') }}</label>
                 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="contacts_sync" value="1" @checked($settings->contacts_sync)> {{ __('Use my Google contacts as suggestions') }}</label>

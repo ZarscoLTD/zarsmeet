@@ -78,7 +78,7 @@ class InsightsMailApiTest extends TestCase
         $r = $this->getJson('/api/insights/mail/messages?after=0&account=' . $gmail->id, $h())->assertOk();
         $this->assertCount(1, $r->json('messages'));
         $this->assertStringContainsString('Gmail one', base64_decode($r->json('messages.0.raw')));
-        $this->assertSame([], $this->getJson('/api/insights/mail/messages?after=0', $h())->json('messages'), 'without "account": the ZARSX address only (older Insights)');
+        $this->assertSame([], $this->getJson('/api/insights/mail/messages?after=0', $h())->json('messages'), 'without "account": the Zarsx address only (older Insights)');
 
         $insightsOne = MailAccount::where('kind', 'insights')->firstOrFail();
         $this->getJson('/api/insights/mail/messages?account=' . $insightsOne->id, $h())->assertNotFound();

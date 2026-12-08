@@ -20,7 +20,7 @@ class WhiteLabelTest extends TestCase
     {
         Artisan::call('db:seed', ['--class' => 'Database\\Seeders\\DatabaseSeeder']);
         Storage::fake('public');
-        $this->get('/pricing')->assertOk()->assertSee('ZARSX Meet')->assertSee('helpbot.js', false);
+        $this->get('/pricing')->assertOk()->assertSee('Zarsx Meet')->assertSee('helpbot.js', false);
 
         $user = User::factory()->create(['status' => 'active', 'email_verified_at' => now()]);
         Admin::create(['user_id' => $user->id, 'admin_level' => 'super', 'is_super_admin' => true]);
@@ -32,7 +32,7 @@ class WhiteLabelTest extends TestCase
 
         $page = $this->get('/pricing')->assertOk();
         $page->assertSee('Pricing - Acme Talk', false)->assertSee('Acme Talk plans', false)->assertSee('#0f766e', false)->assertSee('storage/' . $logo, false)
-            ->assertSee('Acme Talk - made for Acme teams')->assertDontSee('ZARSX Meet')->assertDontSee('helpbot.js', false)->assertDontSee('insights.zarsx.in', false);
+            ->assertSee('Acme Talk - made for Acme teams')->assertDontSee('Zarsx Meet')->assertDontSee('helpbot.js', false)->assertDontSee('insights.zarsx.in', false);
         $this->get('/download')->assertOk()->assertSee('Get Acme Talk');
         $this->get(route('login'))->assertOk()->assertSee('Acme Talk - chat, calls', false);
         $this->actingAs(User::factory()->create(['status' => 'active']), 'sanctum')->post('/api/v1/admin/settings/branding/logo', ['logo' => UploadedFile::fake()->image('x.png')], ['Accept' => 'application/json'])->assertForbidden();

@@ -10,7 +10,7 @@ use Modules\Mailbox\Models\MailAppPassword;
 use Modules\Mailbox\Services\Mailbox;
 use Tests\TestCase;
 
-/** Phone mail apps over Exchange ActiveSync in ZARSX Meet (ported from Insights by ZARSX 2026-11-10): this test plays the phone. */
+/** Phone mail apps over Exchange ActiveSync in Zarsx Meet (ported from Insights by Zarsx 2026-11-10): this test plays the phone. */
 class ActiveSyncTest extends TestCase
 {
     use RefreshDatabase;

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/** White label: the brand of the person's Insights reseller (name, logo, colour) shown in Meet instead of ZARSX. */
+/** White label: the brand of the person's Insights reseller (name, logo, colour) shown in Meet instead of Zarsx. */
 return new class extends Migration
 {
     public function up(): void

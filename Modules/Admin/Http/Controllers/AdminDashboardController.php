@@ -165,7 +165,7 @@ class AdminDashboardController extends Controller
             $rows[] = ['Storage', 'Files: ' . $t->media_type, (int) $t->total];
         }
         $name = 'meet-report-' . now()->format('Y-m-d');
-        $title = 'ZARSX Meet report - ' . now()->format('d M Y H:i');
+        $title = 'Zarsx Meet report - ' . now()->format('d M Y H:i');
 
         return match ($format) {
             'csv' => response(\Modules\Admin\Services\ReportExporter::csv($rows), 200, ['Content-Type' => 'text/csv; charset=utf-8', 'Content-Disposition' => 'attachment; filename="' . $name . '.csv"']),

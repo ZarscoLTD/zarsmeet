@@ -49,7 +49,7 @@ class MailboxTest extends TestCase
     public function test_address_delivery_reading_and_actions(): void
     {
         $u = $this->user();
-        $this->actingAs($u)->get('/mail')->assertOk()->assertSee('Welcome to ZARSX Meet Mail');
+        $this->actingAs($u)->get('/mail')->assertOk()->assertSee('Welcome to Zarsx Meet Mail');
         $this->actingAs($u)->post('/mail/settings/address', ['local' => 'admin'])->assertSessionHasErrors('local');
         $this->actingAs($u)->post('/mail/settings/address', ['local' => 'asha.k'])->assertRedirect('/mail');
         $this->assertDatabaseHas('mail_accounts', ['email' => 'asha.k.user@mail.zarsx.in', 'kind' => 'local', 'is_default' => true]);

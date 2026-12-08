@@ -16,9 +16,9 @@ use Modules\Mailbox\Services\DriveArchive;
 use Modules\Mailbox\Services\Mailbox;
 
 /**
- * Insights by ZARSX reads and sends the person's ZARSX address (name.user@zarsx.in) in its Mail Hub, and (owner 2026-11-11: the same
+ * Insights by Zarsx reads and sends the person's Zarsx address (name.user@zarsx.in) in its Mail Hub, and (owner 2026-11-11: the same
  * mail in both places) the accounts the person added here (IMAP, Gmail). Accounts that came from Insights (kind "insights") are not
- * offered back. Calls without "account" mean the ZARSX address (older Insights versions).
+ * offered back. Calls without "account" mean the Zarsx address (older Insights versions).
  * Every call carries "Authorization: Bearer <token>" signed by Insights with the shared INSIGHTS_SSO_SECRET
  * (same format as the sign-in link), aud "meet", scope "mail", valid 5 minutes. Only the person's own mailbox is reachable.
  */
@@ -42,7 +42,7 @@ class InsightsMailApiController extends Controller
         return $user;
     }
 
-    /** Kinds Insights may read: the ZARSX address and the accounts added here. */
+    /** Kinds Insights may read: the Zarsx address and the accounts added here. */
     public const KINDS = ['local', 'imap', 'google'];
 
     private function account(User $user, ?int $id = null): ?MailAccount
@@ -51,7 +51,7 @@ class InsightsMailApiController extends Controller
             : MailAccount::where('user_id', $user->id)->where('kind', 'local')->first();
     }
 
-    /** The person's accounts Insights may show: the ZARSX address ("zarsx") and the ones added here ("added"). */
+    /** The person's accounts Insights may show: the Zarsx address ("zarsx") and the ones added here ("added"). */
     public function accounts(Request $request): JsonResponse
     {
         $user = $this->user($request);
@@ -114,7 +114,7 @@ class InsightsMailApiController extends Controller
     {
         $user = $this->user($request);
         $a = $this->account($user, $request->integer('account') ?: null);
-        abort_unless($a, 404, $request->integer('account') ? 'No such account' : 'No ZARSX address yet');
+        abort_unless($a, 404, $request->integer('account') ? 'No such account' : 'No Zarsx address yet');
         $data = $request->validate([
             'to' => 'array|max:50', 'to.*' => 'email', 'cc' => 'array|max:50', 'cc.*' => 'email', 'bcc' => 'array|max:50', 'bcc.*' => 'email',
             'subject' => 'nullable|string|max:300', 'html' => 'nullable|string|max:2000000',

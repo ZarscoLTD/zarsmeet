@@ -252,7 +252,7 @@ class MailController extends Controller
     {
         $common = $this->common();
         if ($common['accounts']->isEmpty()) {
-            return redirect()->route('mail.settings')->with('status', __('Create your ZARSX Meet address or add an e-mail account first.'));
+            return redirect()->route('mail.settings')->with('status', __('Create your Zarsx Meet address or add an e-mail account first.'));
         }
         $draft = null;
         $prefill = ['to' => (string) $request->query('to'), 'cc' => '', 'subject' => '', 'body' => '', 'account_id' => $common['accounts']->first()->id, 'reply_id' => null];

@@ -534,7 +534,7 @@
 
     {{-- Minimised call: the app in a frame under a slim style-B call bar (see minimise() in the script) --}}
     <div id="call-app-frame-wrap" class="fixed inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+3.5rem)] z-40 hidden bg-white">
-        <iframe id="call-app-frame" class="h-full w-full border-0" title="ZARSX Meet"></iframe>
+        <iframe id="call-app-frame" class="h-full w-full border-0" title="Zarsx Meet"></iframe>
     </div>
     <div id="call-mini" class="fixed inset-x-0 top-0 z-[45] hidden h-[calc(env(safe-area-inset-top)+3.5rem)] items-center gap-3 px-3 pt-[env(safe-area-inset-top)] text-white shadow-lg"
          style="background:linear-gradient(160deg,#4f46e5,#9333ea 55%,#db2777)">

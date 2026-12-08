@@ -215,7 +215,7 @@ class Mailbox
     public static function send(MailAccount $account, array $to, array $cc, array $bcc, string $subject, string $html, array $attachments = [], ?MailMessage $replyTo = null, bool $receipt = false): MailMessage
     {
         if ($account->kind === 'insights') {
-            return InsightsMail::send($account, $to, $cc, $bcc, $subject, $html, $attachments); // company mailbox: sent by Insights by ZARSX
+            return InsightsMail::send($account, $to, $cc, $bcc, $subject, $html, $attachments); // company mailbox: sent by Insights by Zarsx
         }
         $settings = MailSetting::for($account->user_id);
         $email = (new Email())
@@ -279,7 +279,7 @@ class Mailbox
 
     /**
      * Read receipts (MDN) and delivery failures (DSN) that come back: noted on the sent message ("Read by ... at ...",
-     * "Not delivered: ..."). The report itself still arrives in the Inbox like any mail. Same as Insights by ZARSX Mail Hub.
+     * "Not delivered: ..."). The report itself still arrives in the Inbox like any mail. Same as Insights by Zarsx Mail Hub.
      */
     public static function noteReport(MailAccount $account, string $raw, array $h): void
     {
@@ -354,7 +354,7 @@ class Mailbox
             return;
         }
         $from = trim(($msg->from_name ? $msg->from_name . ' ' : '') . '<' . $msg->from_email . '>');
-        $head = '<p style="color:#555;font-size:13px">' . e(__('Forwarded by ZARSX Meet from your address :a. Reply to :f directly, or open Meet to answer from :a.', ['a' => $msg->account->email, 'f' => $from])) . '</p><hr>';
+        $head = '<p style="color:#555;font-size:13px">' . e(__('Forwarded by Zarsx Meet from your address :a. Reply to :f directly, or open Meet to answer from :a.', ['a' => $msg->account->email, 'f' => $from])) . '</p><hr>';
         $body = $msg->body_html ?: nl2br(e((string) $msg->body_text));
         try {
             self::send($msg->account, [$to], [], [], 'Fwd: ' . $msg->subject, $head . $body);

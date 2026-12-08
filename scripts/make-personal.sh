@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The owner's PERSONAL public copy of Meet (owner 2026-11-13): github.com/imsahiraf/meet - the Community copy with no ZARS / ZARSX /
+# The owner's PERSONAL public copy of Meet (owner 2026-11-13): github.com/imsahiraf/meet - the Community copy with no ZARS / Zarsx /
 # ZARSCO name anywhere, and its mail hub only syncs the person's other mail accounts (send and receive through them); it never hands
 # out addresses of its own (MEET_MAIL_DOMAIN is always empty here).
 #   scripts/make-personal.sh [destination]      default: ~/zarsco/projects/meet-personal (own git repository, remote imsahiraf/meet)
@@ -22,8 +22,8 @@ swaps = [
     (r'mail\.zarsx\.in', 'mail.example.com'), (r'mail\.zarsco\.com', 'mail.example.org'), (r'notzarsco', 'notexample'),
     (r'zarsx\.in', 'example.com'), (r'zarsx\.com', 'example.net'), (r'zarsco\.com', 'example.org'), (r'zarsco\.in', 'example.in'),
     (r'zarsmatrix\.com', 'example.biz'), (r'zarsx-meet-mail-pipe', 'meet-mail-pipe'), (r'Demo@zarsx', 'Demo@meet1'),
-    (r'ZARSX Meet', 'Meet'), (r'ZarsMeet', 'Meet'), (r'Zars Company \(ZARSCO\)', 'imsahiraf'), (r'ZARSCO', 'imsahiraf'),
-    (r'Zarsco', 'imsahiraf'), (r'zarsco', 'example'), (r'zarsuser', 'meetuser'), (r'ZARSX', 'Meet'), (r'zarsx', 'meet'),
+    (r'Zarsx Meet', 'Meet'), (r'ZarsMeet', 'Meet'), (r'Zars Company \(ZARSCO\)', 'imsahiraf'), (r'ZARSCO', 'imsahiraf'),
+    (r'Zarsco', 'imsahiraf'), (r'zarsco', 'example'), (r'zarsuser', 'meetuser'), (r'Zarsx', 'Meet'), (r'zarsx', 'meet'),
     (r'ZARS', 'Meet'), (r'Zars', 'Meet'), (r'zars', 'meet'),
 ]
 for dp, dn, fn in os.walk(root):

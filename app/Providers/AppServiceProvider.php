@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        \App\Support\InsightsConfig::apply(); // settings kept by the Insights by ZARSX super admin
+        \App\Support\InsightsConfig::apply(); // settings kept by the Insights by Zarsx super admin
         // Super Admins (DDS-6 admins.is_super_admin) bypass all permission checks.
         Gate::before(function (User $user, string $ability) {
             return $user->admin?->is_super_admin ? true : null;
@@ -46,7 +46,7 @@ class AppServiceProvider extends ServiceProvider
                 $name = '';
             }
             $own = $name !== '' && !in_array(strtolower($name), ['meet', 'zarsx meet', 'zars meet'], true);
-            $view->with(['siteName' => $own ? $name : 'ZARSX Meet', 'siteOwn' => $own]);
+            $view->with(['siteName' => $own ? $name : 'Zarsx Meet', 'siteOwn' => $own]);
         });
 
         $this->applyAdminConfiguredSmtp();
